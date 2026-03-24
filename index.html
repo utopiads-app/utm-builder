@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UTM Builder — Utopiads</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1E2761;
+    --navy2: #2C3E6B;
+    --gold: #C9A84C;
+    --gold-light: #F0D98A;
+    --white: #FFFFFF;
+    --off-white: #F8F7F4;
+    --gray-100: #F0EEE9;
+    --gray-300: #D4D0C8;
+    --gray-500: #8A8578;
+    --gray-700: #4A4640;
+    --green: #1E6B3A;
+    --green-bg: #E8F5EE;
+    --red: #B91C1C;
+    --red-bg: #FEF2F2;
+    --amber: #92400E;
+    --amber-bg: #FFFBEB;
+    --code-bg: #EEF1FF;
+    --code-fg: #2D3A8C;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--gray-700);
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  header {
+    background: var(--navy);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.12);
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 30%;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .header-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 40px 24px 36px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .logo {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-size: clamp(26px, 5vw, 36px);
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .gold-bar {
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), transparent);
+  }
+
+  /* ── Main ── */
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    border: 1px solid var(--gray-300);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .card-header {
+    background: var(--navy);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .step-badge {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .card-header h2 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--white);
+    letter-spacing: 0.01em;
+  }
+
+  .card-body { padding: 20px; }
+
+  /* ── Form elements ── */
+  .field { margin-bottom: 16px; }
+  .field:last-child { margin-bottom: 0; }
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--navy2);
+    margin-bottom: 6px;
+  }
+
+  label .optional {
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--gray-500);
+    font-size: 11px;
+  }
+
+  .hint {
+    font-size: 12px;
+    color: var(--gray-500);
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+
+  select, input[type="text"], input[type="url"] {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--gray-300);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--gray-700);
+    background: var(--white);
+    transition: border-color 0.15s, box-shadow 0.15s;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A8578' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+
+  select:focus, input:focus {
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(30,39,97,0.08);
+  }
+
+  select.has-value { color: var(--gray-700); }
+  select:not(.has-value) { color: var(--gray-500); }
+
+  /* ── Auto-filled pills ── */
+  .auto-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .auto-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--code-bg);
+    border: 1px solid rgba(45,58,140,0.15);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--code-fg);
+    min-width: 0;
+  }
+
+  .auto-pill .pill-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    color: var(--gray-500);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .auto-pill .pill-value {
+    font-weight: 500;
+    color: var(--navy);
+  }
+
+  .auto-pill.empty .pill-value { color: var(--gray-300); }
+
+  /* ── Output ── */
+  .output-card {
+    background: var(--navy);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .output-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .output-header span {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .output-body { padding: 20px; }
+
+  .url-display {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    word-break: break-all;
+    min-height: 60px;
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 14px;
+    transition: all 0.2s;
+  }
+
+  .url-display.has-url {
+    color: var(--white);
+    border-color: rgba(201,168,76,0.3);
+    background: rgba(201,168,76,0.06);
+  }
+
+  .url-display .utm-part { color: var(--gold-light); }
+
+  /* ── Buttons ── */
+  .btn-row { display: flex; gap: 10px; }
+
+  .btn {
+    flex: 1;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+  }
+  .btn-primary:hover { background: var(--gold-light); }
+  .btn-primary:active { transform: scale(0.98); }
+
+  .btn-secondary {
+    background: rgba(255,255,255,0.1);
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.15); }
+
+  .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+
+  /* ── Copy success ── */
+  .copy-success {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #4ADE80;
+    margin-top: 10px;
+    animation: fadeIn 0.2s ease;
+  }
+  .copy-success.show { display: flex; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── Info boxes ── */
+  .info-box {
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 10px;
+  }
+  .info-box.amber { background: var(--amber-bg); color: var(--amber); border-left: 3px solid #D97706; }
+  .info-box.green { background: var(--green-bg); color: var(--green); border-left: 3px solid #16A34A; }
+  .info-box.red { background: var(--red-bg); color: var(--red); border-left: 3px solid #DC2626; }
+  .info-box-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── Rules section ── */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  @media (max-width: 500px) { .rules-grid { grid-template-columns: 1fr; } }
+
+  .rule-item {
+    background: var(--gray-100);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+
+  .rule-item .rule-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .rule-item .rule-ok {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--green);
+    background: var(--green-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 3px;
+  }
+
+  .rule-item .rule-bad {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--red);
+    text-decoration: line-through;
+    opacity: 0.7;
+  }
+
+  /* ── Platform table ── */
+  .platform-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .platform-table th {
+    background: var(--navy);
+    color: var(--white);
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .platform-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--gray-100);
+    vertical-align: middle;
+  }
+
+  .platform-table tr:last-child td { border-bottom: none; }
+  .platform-table tr:nth-child(even) td { background: var(--gray-100); }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .badge-paid { background: var(--green-bg); color: var(--green); }
+  .badge-organic { background: var(--amber-bg); color: var(--amber); }
+
+  code {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    background: var(--code-bg);
+    color: var(--code-fg);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 20px 24px 40px;
+    font-size: 12px;
+    color: var(--gray-500);
+  }
+
+  footer a { color: var(--navy2); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .btn-row { flex-direction: column; }
+    .auto-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">Utopiads</div>
+    <h1>UTM Link Builder</h1>
+    <p class="subtitle">Generate accurate tracking links for every platform — paid ads and organic content. No spreadsheet needed.</p>
+  </div>
+  <div class="gold-bar"></div>
+</header>
+
+<main>
+
+  <!-- Info box -->
+  <div class="info-box amber">
+    <div class="info-box-icon">💡</div>
+    <div>Fill in the 3 fields below and your complete tracking link is generated automatically. Copy it and paste it into your platform — YouTube description, LinkedIn post, Meta ad, or email.</div>
+  </div>
+
+  <!-- Step 1 — Platform -->
+  <div class="card">
+    <div class="card-header">
+      <div class="step-badge">1</div>
+      <h2>Select your platform and type</h2>
+    </div>
+    <div class="card-body">
+      <div class="field">
+        <label>Platform</label>
+        <p class="hint">Choose the platform where you will share this link.</p>
+        <select id="platform" onchange="updateAuto(); generate()">
+          <option value="">— Select a platform —</option>
+          <optgroup label="Google">
+            <option value="google|cpc">Google Ads — Paid</option>
+            <option value="google|organic">Google Organic / SEO</option>
+          </optgroup>
+          <optgroup label="Meta">
+            <option value="facebook|cpc">Meta Ads — Paid (Facebook + Instagram)</option>
+            <option value="facebook|cpc|leadform">Meta Lead Form — Client Managed</option>
+            <option value="facebook|social">Facebook Organic</option>
+            <option value="instagram|social">Instagram Organic</option>
+          </optgroup>
+          <optgroup label="YouTube">
+            <option value="youtube|cpc">YouTube Ads — Paid</option>
+            <option value="youtube|social">YouTube Organic</option>
+          </optgroup>
+          <optgroup label="LinkedIn">
+            <option value="linkedin|cpc">LinkedIn Ads — Paid</option>
+            <option value="linkedin|social">LinkedIn Organic</option>
+          </optgroup>
+          <optgroup label="Reddit">
+            <option value="reddit|cpc">Reddit Ads — Paid</option>
+            <option value="reddit|social">Reddit Organic</option>
+          </optgroup>
+          <optgroup label="Email">
+            <option value="email|email">Email Newsletter — Organic</option>
+            <option value="email|cpc">Email Marketing — Paid</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <!-- Auto-filled pills -->
+      <div class="field">
+        <label>Auto-filled by Utopiads <span class="optional">— do not edit</span></label>
+        <div class="auto-row">
+          <div class="auto-pill" id="pill-source">
+            <span class="pill-label">utm_source</span>
+            <span class="pill-value" id="val-source">—</span>
+          </div>
+          <div class="auto-pill" id="pill-medium">
+            <span class="pill-label">utm_medium</span>
+            <span class="pill-value" id="val-medium">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2 — Fields -->
+  <div class="card">
+    <div class="card-header">
+      <div class="step-badge">2</div>
+      <h2>Fill in your campaign details</h2>
+    </div>
+    <div class="card-body">
+
+      <div class="field">
+        <label>Destination URL</label>
+        <p class="hint">The full website address you want to send people to.</p>
+        <input type="url" id="url" placeholder="https://www.breakthroughusa.com/eb1/" oninput="generate()">
+      </div>
+
+      <div class="field">
+        <label>Campaign Name</label>
+        <p class="hint">Use lowercase and hyphens only. Example: <code>eb1-organic-youtube-apr2026</code></p>
+        <input type="text" id="campaign" placeholder="eb1-organic-youtube-apr2026" oninput="generate()">
+      </div>
+
+      <div class="field">
+        <label>Content / Post Description <span class="optional">(optional)</span></label>
+        <p class="hint">Name of the specific ad, video, or post. Use lowercase and hyphens. Example: <code>client-success-story-video</code></p>
+        <input type="text" id="content" placeholder="client-success-story-video" oninput="generate()">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Output -->
+  <div class="output-card">
+    <div class="output-header">
+      <span>Your Complete Tracking Link</span>
+    </div>
+    <div class="output-body">
+      <div class="url-display" id="url-output">← Select a platform and fill in the fields above to generate your link</div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="copy-btn" onclick="copyURL()" disabled>
+          📋 Copy Link
+        </button>
+        <button class="btn btn-secondary" onclick="resetForm()">
+          ↺ Reset
+        </button>
+      </div>
+      <div class="copy-success" id="copy-success">
+        ✅ Copied to clipboard!
+      </div>
+    </div>
+  </div>
+
+  <!-- Warning for Meta managed -->
+  <div class="info-box red" id="meta-warning" style="display:none">
+    <div class="info-box-icon">⚠️</div>
+    <div><strong>Note:</strong> Utopiads-managed Meta campaigns already use dynamic parameters <code>{{campaign.name}}</code> and do not need this builder. Use this builder only for your own Meta lead form campaigns or organic posts.</div>
+  </div>
+
+  <!-- Rules -->
+  <div class="card">
+    <div class="card-header">
+      <div class="step-badge" style="background:rgba(255,255,255,0.15);color:white;">!</div>
+      <h2>Golden Rules — Zero Exceptions</h2>
+    </div>
+    <div class="card-body">
+      <div class="rules-grid">
+        <div class="rule-item">
+          <div class="rule-title">Always lowercase</div>
+          <div class="rule-ok">google</div>
+          <div class="rule-bad">Google or GOOGLE</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-title">Hyphens not spaces</div>
+          <div class="rule-ok">eb1-spring-2025</div>
+          <div class="rule-bad">eb1 spring 2025</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-title">Be specific</div>
+          <div class="rule-ok">eb1-google-search-q1-2025</div>
+          <div class="rule-bad">test or campaign1</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-title">Never on internal links</div>
+          <div class="rule-ok">Only on external platforms</div>
+          <div class="rule-bad">Links inside your website</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Platform reference table -->
+  <div class="card">
+    <div class="card-header">
+      <div class="step-badge" style="background:rgba(255,255,255,0.15);color:white;">≡</div>
+      <h2>Platform Reference — All UTM Values</h2>
+    </div>
+    <div class="card-body" style="padding:0;overflow:auto">
+      <table class="platform-table">
+        <thead>
+          <tr>
+            <th>Platform</th>
+            <th>Type</th>
+            <th>utm_source</th>
+            <th>utm_medium</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Google Ads</td><td><span class="badge badge-paid">Paid</span></td><td><code>google</code></td><td><code>cpc</code></td></tr>
+          <tr><td>Google SEO</td><td><span class="badge badge-organic">Organic</span></td><td><code>google</code></td><td><code>organic</code></td></tr>
+          <tr><td>Meta Ads (FB + IG)</td><td><span class="badge badge-paid">Paid</span></td><td><code>facebook</code></td><td><code>cpc</code></td></tr>
+          <tr><td>Facebook Organic</td><td><span class="badge badge-organic">Organic</span></td><td><code>facebook</code></td><td><code>social</code></td></tr>
+          <tr><td>Instagram Organic</td><td><span class="badge badge-organic">Organic</span></td><td><code>instagram</code></td><td><code>social</code></td></tr>
+          <tr><td>YouTube Ads</td><td><span class="badge badge-paid">Paid</span></td><td><code>youtube</code></td><td><code>cpc</code></td></tr>
+          <tr><td>YouTube Organic</td><td><span class="badge badge-organic">Organic</span></td><td><code>youtube</code></td><td><code>social</code></td></tr>
+          <tr><td>LinkedIn Ads</td><td><span class="badge badge-paid">Paid</span></td><td><code>linkedin</code></td><td><code>cpc</code></td></tr>
+          <tr><td>LinkedIn Organic</td><td><span class="badge badge-organic">Organic</span></td><td><code>linkedin</code></td><td><code>social</code></td></tr>
+          <tr><td>Reddit Ads</td><td><span class="badge badge-paid">Paid</span></td><td><code>reddit</code></td><td><code>cpc</code></td></tr>
+          <tr><td>Reddit Organic</td><td><span class="badge badge-organic">Organic</span></td><td><code>reddit</code></td><td><code>social</code></td></tr>
+          <tr><td>Email Newsletter</td><td><span class="badge badge-organic">Organic</span></td><td><code>email</code></td><td><code>email</code></td></tr>
+          <tr><td>Email Paid Platform</td><td><span class="badge badge-paid">Paid</span></td><td><code>email</code></td><td><code>cpc</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Built by <a href="mailto:support@utopiads.com">Utopiads</a>  &nbsp;·&nbsp; 
+  Questions? <a href="mailto:support@utopiads.com">support@utopiads.com</a>  <a href="mailto:support@utopiads.com"> </a>
+</footer>
+
+<script>
+  function getParts() {
+    const sel = document.getElementById('platform').value;
+    if (!sel) return { source: '', medium: '' };
+    const parts = sel.split('|');
+    return { source: parts[0] || '', medium: parts[1] || '' };
+  }
+
+  function updateAuto() {
+    const { source, medium } = getParts();
+    const vs = document.getElementById('val-source');
+    const vm = document.getElementById('val-medium');
+    const ps = document.getElementById('pill-source');
+    const pm = document.getElementById('pill-medium');
+    const mw = document.getElementById('meta-warning');
+    const sel = document.getElementById('platform').value;
+
+    vs.textContent = source || '—';
+    vm.textContent = medium || '—';
+    ps.classList.toggle('empty', !source);
+    pm.classList.toggle('empty', !medium);
+
+    // Show Meta warning for lead form
+    mw.style.display = sel.includes('leadform') ? 'flex' : 'none';
+
+    // Mark select as has-value
+    document.getElementById('platform').classList.toggle('has-value', !!sel);
+  }
+
+  function generate() {
+    const { source, medium } = getParts();
+    const url = document.getElementById('url').value.trim();
+    const campaign = document.getElementById('campaign').value.trim();
+    const content = document.getElementById('content').value.trim();
+    const output = document.getElementById('url-output');
+    const btn = document.getElementById('copy-btn');
+
+    if (!source || !url || !campaign) {
+      output.innerHTML = '← Select a platform and fill in the required fields above to generate your link';
+      output.classList.remove('has-url');
+      btn.disabled = true;
+      return;
+    }
+
+    // Clean values
+    const cleanCampaign = campaign.toLowerCase().replace(/\s+/g, '-');
+    const cleanContent = content.toLowerCase().replace(/\s+/g, '-');
+
+    // Build separator
+    const sep = url.includes('?') ? '&' : '?';
+
+    let link = `${url}${sep}utm_source=${source}&utm_medium=${medium}&utm_campaign=${cleanCampaign}`;
+    if (cleanContent) link += `&utm_content=${cleanContent}`;
+
+    // Highlight UTM part
+    const baseUrl = url;
+    const utmPart = link.replace(baseUrl, '');
+    output.innerHTML = `<span style="color:rgba(255,255,255,0.7)">${baseUrl}</span><span class="utm-part">${utmPart}</span>`;
+    output.classList.add('has-url');
+    output.dataset.plain = link;
+    btn.disabled = false;
+  }
+
+  function copyURL() {
+    const output = document.getElementById('url-output');
+    const link = output.dataset.plain;
+    if (!link) return;
+
+    navigator.clipboard.writeText(link).then(() => {
+      const success = document.getElementById('copy-success');
+      success.classList.add('show');
+      setTimeout(() => success.classList.remove('show'), 2500);
+    });
+  }
+
+  function resetForm() {
+    document.getElementById('platform').value = '';
+    document.getElementById('url').value = '';
+    document.getElementById('campaign').value = '';
+    document.getElementById('content').value = '';
+    document.getElementById('val-source').textContent = '—';
+    document.getElementById('val-medium').textContent = '—';
+    document.getElementById('pill-source').classList.add('empty');
+    document.getElementById('pill-medium').classList.add('empty');
+    document.getElementById('url-output').innerHTML = '← Select a platform and fill in the fields above to generate your link';
+    document.getElementById('url-output').classList.remove('has-url');
+    document.getElementById('copy-btn').disabled = true;
+    document.getElementById('meta-warning').style.display = 'none';
+    document.getElementById('platform').classList.remove('has-value');
+    document.getElementById('copy-success').classList.remove('show');
+  }
+</script>
+</body>
+</html>
